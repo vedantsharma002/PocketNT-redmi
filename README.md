@@ -1,6 +1,8 @@
-<img src="site/static/icon.svg" width="96" height="96" alt="The PocketNT icon: the Android robot with a window in its body">
+# NT Tablet Runtime
 
-# PocketNT
+This repository builds a separately named Android fork based on the open-source PocketNT project. The Android package uses its own name, icon, signing identity, and application ID; it is not affiliated with or supported by the PocketNT authors. See the [NT Tablet Runtime Android build](docs/nt-tablet-runtime.md) for its workflow, artifact and hardware-testing limits.
+
+The reference documentation and screenshots below describe the upstream PocketNT project and are not claims of testing on the Redmi Pad Pro 5G.
 
 **Run Windows programs on Android, and in beta on Linux and macOS: ARM64 natively, x64 and 32-bit x86 too.**
 

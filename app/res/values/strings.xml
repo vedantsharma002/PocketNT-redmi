@@ -2,6 +2,7 @@
 <!-- Another language is a copy of this file in a directory of its own, and a line in xml/locales_config.xml. -->
 <resources>
     <string name="app_name" translatable="false">PocketNT</string>
+    <string name="about_based_on" translatable="false"></string>
     <string name="phone">Phone</string>
 
     <!-- Buttons in many places -->

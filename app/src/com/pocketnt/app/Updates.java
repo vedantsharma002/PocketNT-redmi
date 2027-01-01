@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * when the user wants it, and Android installs it, which asks and takes only one with the same signature. It can be turned off.
  */
 final class Updates {
-    private static final String REPO = "everettjf/PocketNT";
+    private static final String REPO = "vedantsharma002/PocketNT-redmi";
     static final String PAGE = "https://github.com/" + REPO + "/releases/latest";
     private static final int MOST_NOTES = 1 << 20;
     private static final Pattern TAG = Pattern.compile("/releases/tag/v(\\d+(?:\\.\\d+)*)$");
@@ -115,7 +115,7 @@ final class Updates {
      * downloads programs, looks to Google Play Protect like those that bring harmful ones.
      */
     private static void get(Activity a, String latest) {
-        Help.open(a, "https://github.com/" + REPO + "/releases/download/v" + latest + "/PocketNT-" + latest + ".apk");
+        Help.open(a, "https://github.com/" + REPO + "/releases/download/v" + latest + "/NT-Tablet-Runtime-" + latest + ".apk");
     }
 
     private interface Answer {

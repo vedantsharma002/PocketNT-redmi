@@ -35,7 +35,29 @@ RES="$ROOT/app/res"
 if [ "$ID" != "com.pocketnt.app" ]; then
   # A build beside the usual one says so in its name.
   cp -r "$ROOT/app/res" "$OUT/resrc"
-  sed -E "s/(<string name=\"app_name\"[^>]*>)[^<]*/\1PocketNT dev/" "$RES/values/strings.xml" > "$OUT/resrc/values/strings.xml"  # -i differs on a Mac
+  APP_NAME="${POCKETNT_APP_NAME:-PocketNT dev}"
+  if [[ -n "${POCKETNT_APP_NAME:-}" ]]; then
+    APP_NAME_PATTERN='^[[:alnum:]][[:alnum:]. -]*$'
+    [[ "$APP_NAME" =~ $APP_NAME_PATTERN ]] || { echo "[apk] invalid POCKETNT_APP_NAME" >&2; exit 1; }
+    BRAND_DIR="${POCKETNT_APP_BRANDING_DIR:-}"
+    [[ -n "$BRAND_DIR" && -d "$ROOT/$BRAND_DIR/drawable" ]] || {
+      echo "[apk] POCKETNT_APP_BRANDING_DIR must contain drawable launcher icon resources" >&2
+      exit 1
+    }
+    while IFS= read -r -d '' f; do
+      sed "s/PocketNT/$APP_NAME/g" "$f" > "$f.tmp"
+      mv "$f.tmp" "$f"
+    done < <(find "$OUT/resrc" -type f -name '*.xml' -print0)
+    for f in ic_launcher_background.xml ic_launcher_foreground.xml ic_launcher_monochrome.xml; do
+      [[ -f "$ROOT/$BRAND_DIR/drawable/$f" ]] || { echo "[apk] missing branded icon: $f" >&2; exit 1; }
+      cp "$ROOT/$BRAND_DIR/drawable/$f" "$OUT/resrc/drawable/$f"
+    done
+    sed -E 's#(<string name="about_based_on"[^>]*>).*#\1Based on PocketNT</string>#' \
+      "$OUT/resrc/values/strings.xml" > "$OUT/strings.xml"
+    mv "$OUT/strings.xml" "$OUT/resrc/values/strings.xml"
+  else
+    sed -E "s/(<string name=\"app_name\"[^>]*>)[^<]*/\1$APP_NAME/" "$RES/values/strings.xml" > "$OUT/resrc/values/strings.xml"  # -i differs on a Mac
+  fi
   RES="$OUT/resrc"
 fi
 sed -E "s/com\.pocketnt\.app\.(files|documents)\"/$ID.\1\"/" "$ROOT/app/AndroidManifest.xml" > "$OUT/AndroidManifest.xml"
@@ -73,6 +95,7 @@ cp "$OUT/base.apk" "$OUT/unsigned.apk"
 
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 KS="${POCKETNT_KEYSTORE:-$HOME/.android/debug.keystore}"
-"$BT/apksigner" sign --ks "$KS" --ks-pass "pass:${POCKETNT_KS_PASS:-android}" \
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias "${POCKETNT_KS_ALIAS:-androiddebugkey}" \
+  --ks-pass "pass:${POCKETNT_KS_PASS:-android}" \
   --out "$OUT/PocketNT.apk" "$OUT/aligned.apk"
 echo "[apk] $OUT/PocketNT.apk"

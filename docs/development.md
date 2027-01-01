@@ -25,6 +25,9 @@ A newer APK brings its own shell, graphics driver and audio library along; the W
 releases' key, which only the maintainer has.
 `POCKETNT_APP_ID=com.pocketnt.app.test` makes an app that can be installed beside the usual one, with a Windows of its own.
 
+The separate NT Tablet Runtime Android package, its stable signing-key requirements, and hosted build report are described in
+[docs/nt-tablet-runtime.md](nt-tablet-runtime.md).
+
 ## The root filesystem
 
 To work on PocketNT itself it is quicker to run it from a shell than in the app. The C: drive is then made on the

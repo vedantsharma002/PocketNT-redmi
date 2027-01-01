@@ -11,7 +11,8 @@ import android.widget.TextView;
 
 /** What this app is, and which version of it. */
 final class About {
-    private static final String SITE = "https://pocketnt.com", SOURCE = "https://github.com/everettjf/PocketNT";
+    private static final String SITE = "https://github.com/vedantsharma002/PocketNT-redmi/blob/main/docs/nt-tablet-runtime.md";
+    private static final String SOURCE = "https://github.com/vedantsharma002/PocketNT-redmi";
 
     private About() { }
 
@@ -42,10 +43,15 @@ final class About {
         version.setText(a.getString(R.string.about_build, version(a), build(a)));
         version.setTextSize(14);
         version.setTextColor(a.getColor(R.color.faint));
+        TextView basedOn = new TextView(b.getContext());
+        basedOn.setText(R.string.about_based_on);
+        basedOn.setTextSize(12);
+        basedOn.setTextColor(a.getColor(R.color.faint));
         LinearLayout words = new LinearLayout(b.getContext());
         words.setOrientation(LinearLayout.VERTICAL);
         words.addView(name);
         words.addView(version);
+        words.addView(basedOn);
         LinearLayout head = new LinearLayout(b.getContext());
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(Math.round(24 * dp), Math.round(20 * dp), Math.round(24 * dp), Math.round(8 * dp));
