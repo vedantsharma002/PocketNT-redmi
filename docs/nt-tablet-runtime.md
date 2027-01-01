@@ -4,14 +4,14 @@ NT Tablet Runtime is a separately named Android fork based on the open-source Po
 
 ## Build and artifact
 
-`.github/workflows/nt-tablet-runtime-android.yml` builds the ARM64 APK on pushes that change Android, kernel, driver, setup, shell, or build-script files; it can also be started with `workflow_dispatch`. It uses the project build script and toolchain pins from the existing `Build` workflow, then verifies the manifest package, APK signature, ARM64 ABI, and ELF architecture. The APK and a run-specific Markdown report are uploaded as the `NT-Tablet-Runtime-Android-arm64` artifact.
+The `nt-tablet-runtime` job in `.github/workflows/build.yml` builds the ARM64 APK on source pushes and with `workflow_dispatch`. It uses the project build script and the toolchain versions already pinned by the existing build, then verifies the manifest package, APK signature, ARM64 ABI, and ELF architecture. The APK and a run-specific Markdown report are uploaded as the `NT-Tablet-Runtime-Android-arm64` artifact.
 
-The workflow requires these repository Actions secrets:
+The branded job uses these repository Actions secrets:
 
 - `NT_TABLET_SIGNING_KEY_BASE64`: base64-encoded JKS keystore for this app.
 - `NT_TABLET_SIGNING_PASSWORD`: the keystore and key password. The keystore must contain the `nt-tablet-runtime` alias.
 
-The signing identity must remain stable for updates. Never commit the keystore or password. A build intentionally fails before compilation if either secret is absent or the alias cannot be opened.
+The signing identity must remain stable for updates. Never commit the keystore or password. If either secret is absent, the job records that the branded artifact was skipped; if the secrets are present but the key or alias is invalid, the build fails.
 
 ## Device and graphics limits
 
